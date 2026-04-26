@@ -1,0 +1,45 @@
+<div id="app">
+    <div id="progress-container" class="hidden">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div id="welcome-screen" class="card active">
+        <div class="icon">🔮</div>
+        <h1>اختبار التحليل الشخصي العميق</h1>
+        <p>أجب على 12 سؤالاً لنقوم بتحليل جوانب شخصيتك واهتماماتك.</p>
+        <button class="main-btn" onclick="startTest()">ابدأ الآن</button>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div id="loading-screen" class="card hidden">
+        <div class="loader-visual">
+            <div class="circle"></div>
+        </div>
+        <h2>جاري تحليل إجاباتك...</h2>
+        <p>يرجى البقاء في الصفحة، المحلل يراجع بياناتك الآن لإعطائك النتيجة.</p>
+    </div>
+
+    <div id="result-screen" class="card hidden">
+        <div class="result-header">تم التحليل بنجاح</div>
+        <div id="analysis-content" class="analysis-box"></div>
+        <button class="main-btn secondary" onclick="location.reload()">إغلاق</button>
+    </div>
+
+    <div id="admin-panel" class="card admin-card hidden">
+        <h2>لوحة التحكم - الأجوبة الواردة</h2>
+        <div id="incoming-list"></div>
+        <div id="reply-section" class="hidden">
+            <hr>
+            <div id="selected-user-answers" class="answers-viewer"></div>
+            <textarea id="admin-reply-text" placeholder="اكتب تحليلك الشخصي هنا..."></textarea>
+            <button class="main-btn" onclick="sendAnalysis()">إرسال التحليل للمستخدم</button>
+        </div>
+        <button onclick="closeAdmin()" class="close-btn">إغلاق اللوحة</button>
+    </div>
+
+    <div id="secret-trigger" onclick="adminLogin()">.</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.1.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.1.1/firebase-database-compat.js"></script>
